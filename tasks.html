@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My tasks{% endblock %}{% block breadcrumb %}My tasks{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">MAKE IT HAPPEN</div><h1>My tasks</h1><p>Turn the things on your mind into a clear next step.</p></div></div>
+<div class="content-columns">
+<section class="panel form-panel"><div class="panel-heading"><div><h2>Add a task</h2><p>Give your next step a place to land.</p></div></div>
+<form method="post" class="form-stack compact">
+<label>Task name<input name="title" placeholder="What needs to get done?" required maxlength="180"></label>
+<div class="form-two"><label>Category<select name="category"><option>Personal</option><option>University</option><option>Work</option><option>Health</option><option>Other</option></select></label><label>Priority<select name="priority"><option>Medium</option><option>High</option><option>Low</option></select></label></div>
+<label>Due date<input name="due_date" type="date"></label><button class="btn btn-primary btn-full">＋ Add to my list</button></form></section>
+<section class="panel"><div class="panel-heading"><div><h2>Your list</h2><p>{{ tasks|length }} tasks shown</p></div></div>
+<div class="filter-tabs"><a class="{{ 'selected' if filter_by == 'all' else '' }}" href="?filter=all">All</a><a class="{{ 'selected' if filter_by == 'active' else '' }}" href="?filter=active">Active</a><a class="{{ 'selected' if filter_by == 'completed' else '' }}" href="?filter=completed">Completed</a></div>
+{% for task in tasks %}<div class="task-row"><form method="post" action="{{ url_for('toggle_task',task_id=task.id) }}"><button class="task-check {{ 'checked' if task.completed else '' }}">{% if task.completed %}✓{% endif %}</button></form><div class="task-main {{ 'is-done' if task.completed else '' }}"><b>{{ task.title }}</b><small>{{ task.category }}{% if task.due_date %} · {{ task.due_date }}{% endif %}</small></div><span class="priority {{ task.priority|lower }}">{{ task.priority }}</span><form method="post" action="{{ url_for('delete_task',task_id=task.id) }}"><button class="icon-button" title="Delete task">×</button></form></div>{% else %}<div class="empty-state"><span>✓</span><b>Nothing on this list.</b><p>Enjoy the breathing room or add a new task.</p></div>{% endfor %}
+</section></div>
+{% endblock %}

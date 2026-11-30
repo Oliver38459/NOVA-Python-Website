@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Your day, in orbit{% endblock %}
+{% block public_content %}
+<div class="landing">
+  <nav class="landing-nav"><a class="brand" href="/"><span class="brand-mark">N</span><span>NOVA</span></a><div><a class="nav-login" href="{{ url_for('login') }}">Sign in</a><a class="btn btn-primary" href="{{ url_for('register') }}">Get started <span>↗</span></a></div></nav>
+  <section class="hero">
+    <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL COMMAND CENTER</div>
+      <h1>Make room for<br>what <em>matters.</em></h1>
+      <p class="hero-sub">A calmer way to manage your day. Bring your tasks, ideas, spending and focus into one beautifully simple space.</p>
+      <div class="hero-actions"><a class="btn btn-primary btn-large" href="{{ url_for('register') }}">Create your free space <span>↗</span></a><a class="text-link" href="{{ url_for('login') }}">I already have an account <span>→</span></a></div>
+      <div class="hero-proof"><div class="proof-avatars"><i>O</i><i>N</i><i>+</i></div><span>Designed for your next chapter</span></div>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-glow"></div><div class="mock-window">
+        <div class="mock-top"><div class="mock-dots"><i></i><i></i><i></i></div><span>YOUR OVERVIEW</span><span class="mock-date">MON, 30 NOV</span></div>
+        <div class="mock-greeting">Good morning, Oliver <span>✦</span></div><div class="mock-muted">Here's your day at a glance.</div>
+        <div class="mock-stats"><div><small>OPEN TASKS</small><strong>08</strong><span class="stat-green">↓ One step at a time</span></div><div><small>THIS MONTH</small><strong>€246<span class="decimal">.80</span></strong><span class="stat-green">↗ Spending overview</span></div></div>
+        <div class="mock-section-head"><b>Today's focus</b><span>2 of 4 done</span></div><div class="mock-progress"><i></i></div>
+        <div class="mock-task done"><span class="mock-check">✓</span><span>Review project notes</span><small>DONE</small></div><div class="mock-task"><span class="mock-empty"></span><span>Finish portfolio homepage</span><small class="mock-priority">HIGH</small></div><div class="mock-task"><span class="mock-empty"></span><span>Plan the week ahead</span><small>PERSONAL</small></div>
+        <div class="mock-bottom"><span>✧ A little progress adds up.</span><span>✦</span></div>
+      </div>
+      <div class="float-card"><span class="float-icon">◷</span><div><b>Focus mode</b><small>One thing at a time</small></div><span class="float-arrow">↗</span></div>
+    </div>
+  </section>
+  <section class="feature-strip"><div><span>01</span><b>Tasks with intention</b><small>Know what matters next.</small></div><div><span>02</span><b>Notes that stay close</b><small>Keep ideas in reach.</small></div><div><span>03</span><b>Money, made clear</b><small>See where it goes.</small></div><div><span>04</span><b>Time well spent</b><small>Make focus a habit.</small></div></section>
+  <footer class="landing-footer"><span>© 2026 NOVA WORKSPACE</span><span>Less noise. More momentum.</span></footer>
+</div>
+{% endblock %}

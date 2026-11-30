@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Notes{% endblock %}{% block breadcrumb %}Notes{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">THOUGHTS, CAPTURED</div><h1>Your notes</h1><p>A home for ideas, reminders and things you don't want to forget.</p></div></div>
+<div class="notes-layout"><section class="panel form-panel"><div class="panel-heading"><div><h2>Capture an idea</h2><p>Keep it simple. You can refine it later.</p></div></div><form method="post" class="form-stack compact"><label>Title<input name="title" placeholder="Give this note a title" required maxlength="140"></label><label>Your note<textarea name="body" rows="7" placeholder="Start writing..."></textarea></label><button class="btn btn-primary btn-full">Save note <span>↗</span></button></form></section>
+<div class="notes-grid">{% for note in notes %}<article class="note-card"><div class="note-card-top"><span class="note-label">QUICK NOTE</span><form method="post" action="{{ url_for('delete_note',note_id=note.id) }}"><button class="icon-button">×</button></form></div><h3>{{ note.title }}</h3><p>{{ note.body or 'A blank page is a beginning.' }}</p><small>{{ note.updated_at[:10] }}</small></article>{% else %}<div class="panel empty-state"><span>▤</span><b>Your ideas deserve a place.</b><p>Write your first note to see it here.</p></div>{% endfor %}</div></div>
+{% endblock %}

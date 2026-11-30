@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">MONDAY, YOUR WAY</div><h1>Good morning, {{ user.name.split(' ')[0] }} <span class="wave">✦</span></h1><p>Small steps make meaningful progress. Here's your snapshot.</p></div><a class="btn btn-primary" href="{{ url_for('tasks_page') }}">＋ Add a task</a></div>
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-top"><span>OPEN TASKS</span><span class="stat-icon purple">◫</span></div><div class="stat-value">{{ pending }}<small> items</small></div><div class="stat-foot">Keep your momentum going</div></div>
+  <div class="stat-card"><div class="stat-top"><span>COMPLETED</span><span class="stat-icon green">✓</span></div><div class="stat-value">{{ done }}<small> tasks</small></div><div class="stat-foot">{{ ((done / total * 100)|round|int) if total else 0 }}% of all your tasks</div></div>
+  <div class="stat-card"><div class="stat-top"><span>SPENT THIS MONTH</span><span class="stat-icon amber">↗</span></div><div class="stat-value">€{{ '%.2f'|format(month_total) }}</div><div class="stat-foot">Your monthly spending overview</div></div>
+  <div class="stat-card"><div class="stat-top"><span>YOUR NOTES</span><span class="stat-icon blue">▤</span></div><div class="stat-value">{{ notes|length }}<small> recent</small></div><div class="stat-foot">Ideas worth keeping close</div></div>
+</div>
+<div class="dashboard-grid">
+  <section class="panel tasks-panel"><div class="panel-heading"><div><h2>Up next</h2><p>Your next few priorities</p></div><a href="{{ url_for('tasks_page') }}" class="subtle-link">View all →</a></div>
+    {% if tasks %}{% for task in tasks %}<div class="task-row"><form method="post" action="{{ url_for('toggle_task', task_id=task.id) }}"><button class="task-check {{ 'checked' if task.completed else '' }}" aria-label="Toggle task">{% if task.completed %}✓{% endif %}</button></form><div class="task-main {{ 'is-done' if task.completed else '' }}"><b>{{ task.title }}</b><small>{{ task.category }}{% if task.due_date %} · Due {{ task.due_date }}{% endif %}</small></div><span class="priority {{ task.priority|lower }}">{{ task.priority }}</span></div>{% endfor %}{% else %}<div class="empty-state"><span>✧</span><b>Your list starts here.</b><p>Add a task and make today count.</p><a href="{{ url_for('tasks_page') }}">Create your first task →</a></div>{% endif %}
+  </section>
+  <section class="panel focus-panel"><div class="panel-heading"><div><h2>Make space to focus</h2><p>Protect a little time for deep work.</p></div><span class="panel-symbol">◷</span></div><div class="focus-orb"><div><strong>25</strong><small>MINUTES</small></div></div><div class="focus-center"><b>One thing at a time.</b><span>Start a focus session and give your best attention to one task.</span><a class="btn btn-dark" href="{{ url_for('focus_page') }}">Enter focus room <span>→</span></a></div></section>
+</div>
+<div class="lower-grid">
+  <section class="panel"><div class="panel-heading"><div><h2>Recent notes</h2><p>Your thoughts, all in one place</p></div><a href="{{ url_for('notes_page') }}" class="subtle-link">All notes →</a></div>
+    {% for note in notes %}<div class="note-preview"><span class="note-dot"></span><div><b>{{ note.title }}</b><small>{{ note.body[:76] }}{% if note.body|length > 76 %}…{% endif %}</small></div></div>{% else %}<div class="empty-inline">No notes yet. <a href="{{ url_for('notes_page') }}">Capture an idea →</a></div>{% endfor %}
+  </section>
+  <section class="panel"><div class="panel-heading"><div><h2>Latest spending</h2><p>A quick look at recent expenses</p></div><a href="{{ url_for('expenses_page') }}" class="subtle-link">View tracker →</a></div>
+    {% for expense in recent_expenses %}<div class="expense-preview"><div class="expense-symbol">{{ expense.category[0]|upper }}</div><div><b>{{ expense.title }}</b><small>{{ expense.category }} · {{ expense.spent_on }}</small></div><strong>€{{ '%.2f'|format(expense.amount) }}</strong></div>{% else %}<div class="empty-inline">No expenses recorded. <a href="{{ url_for('expenses_page') }}">Add one →</a></div>{% endfor %}
+  </section>
+</div>
+{% endblock %}

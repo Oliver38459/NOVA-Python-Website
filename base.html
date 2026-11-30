@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <title>{% block title %}NOVA{% endblock %} · NOVA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% if session.get('user_id') %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">N</span><span>NOVA</span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav-links">
+      <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}"><span>◫</span> Overview</a>
+      <a class="{{ 'active' if request.endpoint == 'tasks_page' else '' }}" href="{{ url_for('tasks_page') }}"><span>✓</span> My tasks</a>
+      <a class="{{ 'active' if request.endpoint == 'notes_page' else '' }}" href="{{ url_for('notes_page') }}"><span>▤</span> Notes</a>
+      <a class="{{ 'active' if request.endpoint == 'expenses_page' else '' }}" href="{{ url_for('expenses_page') }}"><span>↗</span> Spending</a>
+      <a class="{{ 'active' if request.endpoint == 'focus_page' else '' }}" href="{{ url_for('focus_page') }}"><span>◷</span> Focus room</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="mini-profile"><div class="avatar">{{ session.get('user_name','N')[0]|upper }}</div><div><strong>{{ session.get('user_name','User') }}</strong><small>Personal space</small></div></div>
+      <a class="logout-link" href="{{ url_for('logout') }}">↗ <span>Sign out</span></a>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><button class="mobile-menu" id="menuToggle">☰</button><div class="breadcrumb">Workspace <span>/</span> {% block breadcrumb %}Overview{% endblock %}</div><div class="topbar-right"><span class="live-dot"></span><span>All changes saved locally</span></div></header>
+    <div class="page-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% else %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}<div class="public-flashes">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+{% block public_content %}{% endblock %}
+{% endif %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode == 'register' else 'Welcome back' }}{% endblock %}
+{% block public_content %}
+<div class="auth-page"><a class="brand auth-brand" href="/"><span class="brand-mark">N</span><span>NOVA</span></a>
+  <div class="auth-card"><div class="auth-kicker">YOUR SPACE, YOUR PACE</div><h1>{{ 'Start with a clean slate.' if mode == 'register' else 'Welcome back.' }}</h1><p>{{ 'Create your personal workspace in less than a minute.' if mode == 'register' else 'Sign in and pick up where you left off.' }}</p>
+    <form method="post" class="form-stack">
+      {% if mode == 'register' %}<label>Your name<input name="name" type="text" placeholder="e.g. Oliver" required maxlength="80"></label>{% endif %}
+      <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+      <label>Password<input name="password" type="password" placeholder="At least 8 characters" required minlength="8"></label>
+      <button class="btn btn-primary btn-full" type="submit">{{ 'Create account' if mode == 'register' else 'Sign in' }} <span>↗</span></button>
+    </form>
+    <div class="auth-switch">{% if mode == 'register' %}Already have an account? <a href="{{ url_for('login') }}">Sign in</a>{% else %}New to NOVA? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</div>
+  </div><div class="auth-foot">PRIVATE BY DESIGN <span>·</span> YOUR DATA STAYS ON THIS DEVICE</div>
+</div>
+{% endblock %}
